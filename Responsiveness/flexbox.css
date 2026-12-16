@@ -29,6 +29,7 @@ body {
 .nav-links {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 20px;
     list-style: none;
 }
@@ -40,9 +41,11 @@ body {
     font-size: 18px;
     padding: 8px 12px;
     border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a:focus-visible {
     background-color: white;
     color: #1e3a8a;
 }
@@ -70,11 +73,14 @@ body {
 
 .gallery {
     display: flex;
+    align-items: stretch;
     flex-wrap: wrap;
     gap: 20px;
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 calc((100% - 40px) / 3);
     min-width: 0;
     overflow: hidden;
@@ -93,8 +99,13 @@ body {
 }
 
 .card figcaption {
-    padding: 12px;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
     font-weight: bold;
+    line-height: 1.5;
 }
 
 @media (max-width: 1024px) {
