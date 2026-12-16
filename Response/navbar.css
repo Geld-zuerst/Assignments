@@ -1,0 +1,108 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1f2a44;
+}
+
+/* ---------- NAVBAR (Flexbox) ---------- */
+.navbar {
+  display: flex;                  /* Flexbox container */
+  align-items: center;            /* align all items vertically */
+  justify-content: space-between; /* logo left, links center, button right */
+  padding: 0 40px;
+  height: 70px;
+  background: #14213d;
+  color: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;                      /* space between icon and name */
+  flex: 1;                        /* equal width side columns keep links centred */
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fca311;
+  color: #14213d;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;                      /* spacing between links */
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 8px 2px;
+  color: #e5e5e5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+/* Hover effect: colour change + animated underline */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #fca311;
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: #fca311; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-action {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;      /* push button to the right */
+}
+
+.login-btn {
+  padding: 10px 26px;
+  border: 2px solid #fca311;
+  border-radius: 6px;
+  background: #fca311;
+  color: #14213d;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.login-btn:hover { background: transparent; color: #fca311; }
+
+/* ---------- Page content ---------- */
+.hero {
+  max-width: 700px;
+  margin: 90px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+.hero h1 { font-size: 2.2rem; margin-bottom: 14px; }
+.hero p { line-height: 1.6; color: #4a5575; }
+
+/* Small screens: shrink spacing so the bar still fits */
+@media (max-width: 640px) {
+  .navbar { padding: 0 14px; }
+  .logo-name { display: none; }
+  .nav-links { gap: 16px; font-size: 0.9rem; }
+  .login-btn { padding: 8px 14px; }
+}
